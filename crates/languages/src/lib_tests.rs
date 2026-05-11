@@ -51,3 +51,22 @@ fn command_extension_resolves_to_shell() {
         .expect("`.command` files should resolve to a language");
     assert_eq!(language.display_name(), "Shell");
 }
+
+#[test]
+fn rescript_extensions_resolve_to_rescript() {
+    for filename in ["App.res", "App.resi"] {
+        let language = language_by_filename(Path::new(filename))
+            .unwrap_or_else(|| panic!("expected {filename} to resolve to a language"));
+        assert_eq!(
+            language.display_name(),
+            "ReScript",
+            "{filename} should resolve to ReScript",
+        );
+    }
+}
+
+#[test]
+fn rescript_language_loads_successfully() {
+    let language = load_language("rescript").expect("ReScript should load successfully");
+    assert_eq!(language.display_name(), "ReScript");
+}

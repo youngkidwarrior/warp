@@ -615,6 +615,7 @@ dependencies = [
  "arborium-php",
  "arborium-powershell",
  "arborium-python",
+ "arborium-rescript",
  "arborium-ruby",
  "arborium-rust",
  "arborium-scala",
@@ -850,6 +851,17 @@ name = "arborium-python"
 version = "2.13.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "70ec2b0cbb06b6c4901c8b60a91b9ed8b9009c20c3c4a2b4ffefcfae98d92d50"
+dependencies = [
+ "arborium-sysroot",
+ "cc",
+ "tree-sitter-language",
+]
+
+[[package]]
+name = "arborium-rescript"
+version = "2.13.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "9caa471a102ecdcae17e1a630153407cacdbec581d73818ad802524a46426f84"
 dependencies = [
  "arborium-sysroot",
  "cc",

@@ -741,6 +741,8 @@ impl ProgrammingLanguage {
                 "hcl" | "terraform" | "tf" => Some("hcl"),
                 "lua" => Some("lua"),
                 "ruby" | "rb" => Some("rb"),
+                "rescript" | "res" => Some("res"),
+                "resi" => Some("resi"),
                 "php" => Some("php"),
                 "toml" => Some("toml"),
                 "swift" => Some("swift"),

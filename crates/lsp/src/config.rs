@@ -26,6 +26,7 @@ pub enum LanguageId {
     Rust,
     Go,
     Python,
+    ReScript,
     TypeScript,
     TypeScriptReact,
     JavaScript,
@@ -41,6 +42,7 @@ impl LanguageId {
             "rs" => Some(Self::Rust),
             "go" => Some(Self::Go),
             "py" => Some(Self::Python),
+            "res" | "resi" => Some(Self::ReScript),
             "ts" => Some(Self::TypeScript),
             "tsx" => Some(Self::TypeScriptReact),
             "js" | "mjs" | "cjs" => Some(Self::JavaScript),
@@ -63,6 +65,7 @@ impl LanguageId {
             LanguageId::Rust => "rust",
             LanguageId::Go => "go",
             LanguageId::Python => "python",
+            LanguageId::ReScript => "rescript",
             LanguageId::TypeScript => "typescript",
             LanguageId::TypeScriptReact => "typescriptreact",
             LanguageId::JavaScript => "javascript",
@@ -78,6 +81,7 @@ impl LanguageId {
             LanguageId::Rust => LSPServerType::RustAnalyzer,
             LanguageId::Go => LSPServerType::GoPls,
             LanguageId::Python => LSPServerType::Pyright,
+            LanguageId::ReScript => LSPServerType::ReScript,
             LanguageId::TypeScript
             | LanguageId::TypeScriptReact
             | LanguageId::JavaScript

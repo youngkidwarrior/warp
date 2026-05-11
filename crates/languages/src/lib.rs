@@ -19,7 +19,7 @@ lazy_static! {
     static ref LANGUAGE_REGISTRY: LanguageRegistry = LanguageRegistry::new();
 }
 
-pub const SUPPORTED_LANGUAGES: [&str; 32] = [
+pub const SUPPORTED_LANGUAGES: [&str; 33] = [
     "rust",
     "golang",
     "yaml",
@@ -39,6 +39,7 @@ pub const SUPPORTED_LANGUAGES: [&str; 32] = [
     "hcl",
     "lua",
     "ruby",
+    "rescript",
     "php",
     "toml",
     "swift",
@@ -162,6 +163,7 @@ pub fn language_by_filename(path: &Path) -> Option<Arc<Language>> {
         "tf" | "hcl" | "tfvars" => language_by_name("hcl"),
         "lua" => language_by_name("lua"),
         "rb" => language_by_name("ruby"),
+        "res" | "resi" => language_by_name("rescript"),
         "php" | "phtml" => language_by_name("php"),
         "toml" => language_by_name("toml"),
         "swift" => language_by_name("swift"),
@@ -257,6 +259,7 @@ fn get_arborium_highlight_query(lang: &str) -> Option<&str> {
         "hcl" => Some(arborium::lang_hcl::HIGHLIGHTS_QUERY),
         "lua" => Some(arborium::lang_lua::HIGHLIGHTS_QUERY),
         "ruby" => Some(arborium::lang_ruby::HIGHLIGHTS_QUERY),
+        "rescript" => Some(arborium::lang_rescript::HIGHLIGHTS_QUERY),
         "php" => Some(arborium::lang_php::HIGHLIGHTS_QUERY),
         "toml" => Some(arborium::lang_toml::HIGHLIGHTS_QUERY),
         "swift" => Some(arborium::lang_swift::HIGHLIGHTS_QUERY),

@@ -3,6 +3,7 @@ use std::sync::Arc;
 use crate::servers::clangd::ClangdCandidate;
 use crate::servers::go::GoPlsCandidate;
 use crate::servers::pyright::PyrightCandidate;
+use crate::servers::rescript::ReScriptCandidate;
 use crate::servers::rust::RustAnalyzerCandidate;
 use crate::servers::typescript_language_server::TypeScriptLanguageServerCandidate;
 #[cfg(not(target_arch = "wasm32"))]
@@ -40,6 +41,7 @@ pub enum LSPServerType {
     RustAnalyzer,
     GoPls,
     Pyright,
+    ReScript,
     TypeScriptLanguageServer,
     Clangd,
 }
@@ -100,6 +102,9 @@ impl LSPServerType {
             LSPServerType::Pyright => {
                 PyrightCandidate::find_installed_binary_config(path_env_var).await
             }
+            LSPServerType::ReScript => {
+                ReScriptCandidate::find_installed_binary_config(path_env_var).await
+            }
             LSPServerType::TypeScriptLanguageServer => {
                 TypeScriptLanguageServerCandidate::find_installed_binary_config(path_env_var).await
             }
@@ -130,6 +135,7 @@ impl LSPServerType {
             LSPServerType::RustAnalyzer => "rust-analyzer",
             LSPServerType::GoPls => "gopls",
             LSPServerType::Pyright => "pyright-langserver",
+            LSPServerType::ReScript => "rescript-language-server",
             LSPServerType::TypeScriptLanguageServer => "typescript-language-server",
             LSPServerType::Clangd => "clangd",
         }
@@ -140,7 +146,9 @@ impl LSPServerType {
     fn args(&self) -> Vec<&'static str> {
         match self {
             LSPServerType::RustAnalyzer | LSPServerType::GoPls | LSPServerType::Clangd => vec![],
-            LSPServerType::Pyright | LSPServerType::TypeScriptLanguageServer => vec!["--stdio"],
+            LSPServerType::Pyright
+            | LSPServerType::ReScript
+            | LSPServerType::TypeScriptLanguageServer => vec!["--stdio"],
         }
     }
 
@@ -152,6 +160,7 @@ impl LSPServerType {
             LSPServerType::RustAnalyzer => vec![],
             LSPServerType::GoPls => vec![],
             LSPServerType::Pyright => vec!["--stdio"],
+            LSPServerType::ReScript => vec!["--stdio"],
             LSPServerType::TypeScriptLanguageServer => vec!["--stdio"],
             LSPServerType::Clangd => vec![],
         }
@@ -163,6 +172,7 @@ impl LSPServerType {
             LSPServerType::RustAnalyzer => vec![LanguageId::Rust],
             LSPServerType::GoPls => vec![LanguageId::Go],
             LSPServerType::Pyright => vec![LanguageId::Python],
+            LSPServerType::ReScript => vec![LanguageId::ReScript],
             LSPServerType::TypeScriptLanguageServer => {
                 vec![
                     LanguageId::TypeScript,
@@ -179,6 +189,7 @@ impl LSPServerType {
     /// For multi-language servers, returns "Language1/Language2".
     pub fn language_name(&self) -> String {
         match self {
+            LSPServerType::ReScript => "ReScript".to_string(),
             LSPServerType::TypeScriptLanguageServer => "TypeScript/JavaScript".to_string(),
             _ => self
                 .languages()
@@ -201,6 +212,7 @@ impl LSPServerType {
             LSPServerType::RustAnalyzer => Box::new(RustAnalyzerCandidate::new(client)),
             LSPServerType::GoPls => Box::new(GoPlsCandidate::new(client)),
             LSPServerType::Pyright => Box::new(PyrightCandidate::new(client)),
+            LSPServerType::ReScript => Box::new(ReScriptCandidate::new(client)),
             LSPServerType::TypeScriptLanguageServer => {
                 Box::new(TypeScriptLanguageServerCandidate::new(client))
             }
@@ -210,5 +222,15 @@ impl LSPServerType {
 
     pub fn all() -> impl Iterator<Item = LSPServerType> {
         LSPServerType::iter()
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::LSPServerType;
+
+    #[test]
+    fn rescript_uses_branded_language_name() {
+        assert_eq!(LSPServerType::ReScript.language_name(), "ReScript");
     }
 }

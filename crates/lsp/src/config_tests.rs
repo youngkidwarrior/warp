@@ -2,7 +2,8 @@ use std::path::PathBuf;
 
 use lsp_types::Uri;
 
-use crate::config::{lsp_uri_to_path, path_to_lsp_uri};
+use crate::config::{lsp_uri_to_path, path_to_lsp_uri, LanguageId};
+use crate::supported_servers::LSPServerType;
 
 // Unix-specific tests use Unix paths
 #[cfg(not(windows))]
@@ -215,4 +216,21 @@ fn test_path_to_lsp_uri_rejects_relative_path() {
     let result = path_to_lsp_uri(&path);
     assert!(result.is_err());
     assert!(result.unwrap_err().to_string().contains("must be absolute"));
+}
+
+#[test]
+fn test_language_id_from_path_maps_rescript_implementation_file() {
+    let path = PathBuf::from("/Users/test/project/src/App.res");
+    assert_eq!(LanguageId::from_path(&path), Some(LanguageId::ReScript));
+}
+
+#[test]
+fn test_language_id_from_path_maps_rescript_interface_file() {
+    let path = PathBuf::from("/Users/test/project/src/App.resi");
+    assert_eq!(LanguageId::from_path(&path), Some(LanguageId::ReScript));
+}
+
+#[test]
+fn test_rescript_language_maps_to_rescript_server() {
+    assert_eq!(LanguageId::ReScript.server_type(), LSPServerType::ReScript);
 }
